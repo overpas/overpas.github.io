@@ -79,13 +79,6 @@ The PDF for the "Download PDF" button is not in this repository. It lives as `cv
 of the private repository `overpas/cv`. The deploy workflow fetches it before the build. The
 button shows only when the build finds the PDF.
 
-One-time setup:
-
-1. Create a key pair: `ssh-keygen -t ed25519 -f cv_deploy_key -N ""`.
-2. In the private repository, add `cv_deploy_key.pub` as a deploy key (read access only).
-3. In this repository, add the content of `cv_deploy_key` as the Actions secret `CV_DEPLOY_KEY`.
-4. Delete both key files from your computer.
-
 After you change the PDF, run the deploy workflow again (Actions, "Deploy to GitHub Pages",
 "Run workflow").
 
