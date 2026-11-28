@@ -54,7 +54,6 @@ All personal content is in `[square-bracket placeholders]`:
 | ------------------------------------------------------------ | ------------------------------------------------------------------- |
 | Name, role, intro, "Now" list, social links, email, site URL | `src/_data/site.yaml`                                               |
 | CV: summary, experience, education, skills, languages        | `src/_data/cv.yaml`                                                 |
-| CV PDF for the "Download PDF" button                         | add `src/assets/cv.pdf`                                             |
 | Placeholder posts and projects                               | delete the `placeholder-*` files in `src/blog/` and `src/projects/` |
 | Favicon (the "Y" monogram)                                   | `src/assets/favicon.svg`                                            |
 
@@ -66,7 +65,6 @@ Notes on the data files:
 - `socials` in `site.yaml` are the header icon links. `icon` is one of `linkedin`, `github`,
   `telegram`, `x`, `link`. Delete a row to hide that icon.
 - `email` in `site.yaml` shows as the envelope icon. Set it to `""` to hide it.
-- `pdf` in `cv.yaml` is the path of the CV PDF. Set it to `""` to hide the Download button.
 - `experience` in `cv.yaml` is newest first. Leave `end` out for the current job, which then
   shows "Present".
 - Each `experience` entry can list `projects`. A project has `name`, and optional `url`,
@@ -74,6 +72,24 @@ Notes on the data files:
 - `projects` in `cv.yaml` are the personal projects: `name`, optional `url` and `description`.
 
 Colors and type live at the top of `src/css/style.css`.
+
+## CV PDF
+
+The PDF for the "Download PDF" button is not in this repository. It lives as `cv.pdf` at the root
+of the private repository `overpas/cv`. The deploy workflow fetches it before the build. The
+button shows only when the build finds the PDF.
+
+One-time setup:
+
+1. Create a key pair: `ssh-keygen -t ed25519 -f cv_deploy_key -N ""`.
+2. In the private repository, add `cv_deploy_key.pub` as a deploy key (read access only).
+3. In this repository, add the content of `cv_deploy_key` as the Actions secret `CV_DEPLOY_KEY`.
+4. Delete both key files from your computer.
+
+After you change the PDF, run the deploy workflow again (Actions, "Deploy to GitHub Pages",
+"Run workflow").
+
+To see the button locally, put a copy of the PDF at `private/cv.pdf`. Git ignores that folder.
 
 ## Preview locally
 
