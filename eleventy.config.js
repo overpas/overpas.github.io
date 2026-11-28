@@ -1,3 +1,5 @@
+import { existsSync } from "node:fs";
+
 import pluginRss from "@11ty/eleventy-plugin-rss";
 import yaml from "js-yaml";
 
@@ -5,6 +7,9 @@ const WORDS_PER_MINUTE = 220;
 const HOME_PAGE_PROJECTS = 3;
 const ISO_DATE_LENGTH = 10;
 const UNORDERED = Number.MAX_SAFE_INTEGER;
+const CV_PDF_SOURCE = "private/cv.pdf";
+const CV_PDF_OUTPUT = "cv/cv.pdf";
+const PASSTHROUGH_COPIES = { "src/assets": "assets", "src/css": "css", "src/js": "js" };
 
 const monthDayFormat = new Intl.DateTimeFormat("en-US", {
   day: "2-digit",
@@ -71,13 +76,20 @@ const filters = {
   year: (date) => date.getUTCFullYear(),
 };
 
+const pluginCvPdf = (eleventyConfig) => {
+  if (!existsSync(CV_PDF_SOURCE)) {
+    return;
+  }
+  eleventyConfig.addPassthroughCopy({ [CV_PDF_SOURCE]: CV_PDF_OUTPUT });
+  eleventyConfig.addGlobalData("cvPdf", `/${CV_PDF_OUTPUT}`);
+};
+
 export default function configureEleventy(eleventyConfig) {
   eleventyConfig.addPlugin(pluginRss);
+  eleventyConfig.addPlugin(pluginCvPdf);
   eleventyConfig.addDataExtension("yaml,yml", parseYaml);
 
-  for (const directory of ["src/css", "src/js", "src/assets"]) {
-    eleventyConfig.addPassthroughCopy(directory);
-  }
+  eleventyConfig.addPassthroughCopy(PASSTHROUGH_COPIES);
   for (const [name, collection] of Object.entries(collections)) {
     eleventyConfig.addCollection(name, collection);
   }

@@ -32,6 +32,16 @@ jobs:
           node-version-file: .nvmrc
           cache: npm
       - run: npm ci
+      - name: Fetch CV PDF
+        uses: actions/checkout@v7
+        with:
+          repository: overpas/cv
+          ssh-key: ${{ secrets.CV_DEPLOY_KEY }}
+          path: private
+          persist-credentials: false
+          sparse-checkout: cv.pdf
+          sparse-checkout-cone-mode: false
+      - run: test -f private/cv.pdf
       - run: npm run build
       - uses: actions/configure-pages@v6
       - uses: actions/upload-pages-artifact@v5
