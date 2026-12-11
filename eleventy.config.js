@@ -9,7 +9,12 @@ const ISO_DATE_LENGTH = 10;
 const UNORDERED = Number.MAX_SAFE_INTEGER;
 const CV_PDF_SOURCE = "private/cv.pdf";
 const CV_PDF_OUTPUT = "cv/cv.pdf";
-const PASSTHROUGH_COPIES = { "src/assets": "assets", "src/css": "css", "src/js": "js" };
+const PASSTHROUGH_COPIES = {
+  "src/assets": "assets",
+  "src/css": "css",
+  "src/js": "js",
+  static: "/",
+};
 
 const monthDayFormat = new Intl.DateTimeFormat("en-US", {
   day: "2-digit",

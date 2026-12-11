@@ -6,3 +6,4 @@ AGENTS.md
 CLAUDE.md
 .claude/*
 !.claude/launch.json
+static/
